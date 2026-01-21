@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentation Resources</title>
+
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Particles.js CDN untuk animasi latar belakang jaringan neuron -->
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+    <style>
+        body {
+            background: #0f172a;
+            color: #e2e8f0;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Latar belakang particles full screen */
+        #particles-js {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        /* Card style tekno & elegan */
+        .resource-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            height: 100%;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(56, 189, 248, 0.4);
+            border-color: #38bdf8;
+        }
+
+        .card-img-top {
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .resource-card:hover .card-img-top {
+            transform: scale(1.08);
+        }
+
+        .card-body {
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .card-title {
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: #38bdf8;
+        }
+
+        /* Modal custom */
+        .modal-content {
+            background: #0f172a;
+            border: 1px solid #38bdf8;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .viewer-iframe {
+            width: 100%;
+            height: 80vh;
+            border: none;
+        }
+
+        /* Ratio landscape untuk Online Presentation saja */
+        .presentation-ratio {
+            position: relative;
+            width: 100%;
+            height: 0;
+            padding-bottom: 56.25%; /* 16:9 */
+        }
+
+        .presentation-ratio iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .modal-fullscreen-btn {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid #38bdf8;
+        }
+
+        /* Progress bar custom */
+        .progress-container {
+            max-width: 500px;
+            margin: 2rem auto;
+        }
+
+        .progress-text {
+            text-align: center;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 768px) {
+            .viewer-iframe {
+                height: 70vh;
+            }
+            .modal-dialog {
+                margin: 1rem;
+                max-width: 98vw;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Particles Background -->
+    <div id="particles-js"></div>
+
+    <div class="container py-5">
+        <h1 class="text-center mb-5 display-5 fw-bold" style="color: #38bdf8; text-shadow: 0 0 20px rgba(56,189,248,0.5);">
+            Presentation Resources
+        </h1>
+
+        <div class="row row-cols-1 row-cols-md-3 g-4 justify-content-center">
+
+            <!-- Card 1: Online Presentation -->
+            <div class="col">
+                <div class="resource-card h-100" data-bs-toggle="modal" data-bs-target="#onlineModal">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=80" class="card-img-top" alt="Online Presentation">
+                    <div class="card-body">
+                        <h5 class="card-title">Online Presentation</h5>
+                        <p class="card-text mb-0">Tampilkan presentasi secara full screen</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: PDF Viewer -->
+            <div class="col">
+                <div class="resource-card h-100" data-bs-toggle="modal" data-bs-target="#pdfModal">
+                    <img src="pdf_logo.png" class="card-img-top" alt="PDF Viewer">
+                    <div class="card-body">
+                        <h5 class="card-title">PDF Viewer</h5>
+                        <p class="card-text mb-0">Lihat PDF langsung di browser</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Download PPT dengan Popup Progress -->
+            <div class="col">
+                <div class="resource-card h-100" data-bs-toggle="modal" data-bs-target="#pptDownloadModal">
+                    <img src="ppt_logo.png" class="card-img-top" alt="Download PPT">
+                    <div class="card-body">
+                        <h5 class="card-title">Download PPT</h5>
+                        <p class="card-text mb-0">Unduh file PowerPoint (.ppt)</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Modal Online Presentation -->
+    <div class="modal fade" id="onlineModal" tabindex="-1" aria-labelledby="onlineModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content">
+                <div class="modal-header border-0 position-relative">
+                    <h5 class="modal-title" id="onlineModalLabel">Online Presentation</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button class="btn btn-sm btn-outline-info modal-fullscreen-btn position-absolute" style="right:4rem;" onclick="document.getElementById('onlineIframe').requestFullscreen()">
+                        Fullscreen
+                    </button>
+                </div>
+                <div class="modal-body p-4 bg-black">
+                    <div class="presentation-ratio mx-auto shadow-lg">
+                        <iframe id="onlineIframe" src="https://id-preview--5aaec0f7-af26-4266-ab53-5cb78b2659a3.lovable.app/?__lovable_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiejU3WVRtaUR1Nmhyd1NGVEs3WklyVDRBbTRmMSIsInByb2plY3RfaWQiOiI1YWFlYzBmNy1hZjI2LTQyNjYtYWI1My01Y2I3OGIyNjU5YTMiLCJub25jZSI6ImE2N2VkMDc5ZmM1YTQxMTYxZmU1MTFiZjBjMzE5N2E2IiwiaXNzIjoibG92YWJsZS1hcGkiLCJzdWIiOiI1YWFlYzBmNy1hZjI2LTQyNjYtYWI1My01Y2I3OGIyNjU5YTMiLCJhdWQiOlsibG92YWJsZS1hcHAiXSwiZXhwIjoxNzY5NjMzMDE3LCJuYmYiOjE3NjkwMjgyMTcsImlhdCI6MTc2OTAyODIxN30.6siLGVdzRMgkITDhGvEhSBnl2A3h9-Z-V7-TEI5s4S8" allowfullscreen allow="fullscreen"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal PDF Viewer -->
+    <div class="modal fade" id="pdfModal" tabindex="-1" aria-labelledby="pdfModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content">
+                <div class="modal-header border-0 position-relative">
+                    <h5 class="modal-title" id="pdfModalLabel">PDF Viewer</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button class="btn btn-sm btn-outline-info modal-fullscreen-btn position-absolute" style="right:4rem;" onclick="document.getElementById('pdfIframe').requestFullscreen()">
+                        Fullscreen
+                    </button>
+                </div>
+                <div class="modal-body p-0 bg-black">
+                    <iframe id="pdfIframe" src="file.pdf" class="viewer-iframe" allowfullscreen allow="fullscreen"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Download PPT dengan Progress Bar Real -->
+    <div class="modal fade" id="pptDownloadModal" tabindex="-1" aria-labelledby="pptDownloadModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title" id="pptDownloadModalLabel">Downloading PPT...</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center py-5">
+                    <div class="progress-container">
+                        <div class="progress-text" id="progressText">Memulai download... (0%)</div>
+                        <div class="progress" style="height: 30px;">
+                            <div id="progressBar" class="progress-bar progress-bar-striped progress-bar-animated bg-info" role="progressbar" style="width: 0%;">0%</div>
+                        </div>
+                    </div>
+                    <p class="mt-4 text-muted">File akan otomatis terunduh. Jangan tutup modal sampai selesai.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Particles.js Config -->
+    <script>
+        particlesJS("particles-js", {
+            particles: {
+                number: { value: 80, density: { enable: true, value_area: 800 } },
+                color: { value: "#38bdf8" },
+                shape: { type: "circle" },
+                opacity: { value: 0.5, random: true, anim: { enable: true, speed: 1, opacity_min: 0.1 } },
+                size: { value: 3, random: true },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: "#38bdf8",
+                    opacity: 0.4,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 1.5,
+                    direction: "none",
+                    random: true,
+                    straight: false,
+                    out_mode: "out"
+                }
+            },
+            interactivity: {
+                detect_on: "canvas",
+                events: {
+                    onhover: { enable: true, mode: "grab" },
+                    onclick: { enable: true, mode: "push" },
+                    resize: true
+                },
+                modes: {
+                    grab: { distance: 140, line_linked: { opacity: 1 } },
+                    push: { particles_nb: 4 }
+                }
+            },
+            retina_detect: true
+        });
+    </script>
+
+    <!-- Script untuk Download PPT dengan Progress Real -->
+    <script>
+        const pptModal = document.getElementById('pptDownloadModal');
+        pptModal.addEventListener('shown.bs.modal', function () {
+            // Reset progress setiap kali modal dibuka
+            const progressBar = document.getElementById('progressBar');
+            const progressText = document.getElementById('progressText');
+            progressBar.style.width = '0%';
+            progressBar.textContent = '0%';
+            progressText.textContent = 'Memulai download... (0%)';
+
+            const xhr = new XMLHttpRequest();
+            xhr.open('GET', 'file.ppt', true);
+            xhr.responseType = 'blob';
+
+            xhr.onprogress = function(event) {
+                if (event.lengthComputable) {
+                    const percentComplete = Math.round((event.loaded / event.total) * 100);
+                    progressBar.style.width = percentComplete + '%';
+                    progressBar.textContent = percentComplete + '%';
+                    progressText.textContent = `Downloading... (${percentComplete}%)`;
+                } else {
+                    progressText.textContent = 'Downloading... (ukuran tidak diketahui)';
+                }
+            };
+
+            xhr.onload = function() {
+                if (xhr.status === 200) {
+                    const blob = xhr.response;
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.style.display = 'none';
+                    a.href = url;
+                    a.download = 'file.ppt';
+                    document.body.appendChild(a);
+                    a.click();
+                    window.URL.revokeObjectURL(url);
+
+                    progressBar.classList.remove('progress-bar-animated');
+                    progressBar.classList.add('bg-success');
+                    progressBar.style.width = '100%';
+                    progressBar.textContent = '100%';
+                    progressText.textContent = 'Download selesai! File akan tersimpan otomatis.';
+                    
+                    // Optional: tutup modal setelah 2 detik
+                    setTimeout(() => {
+                        bootstrap.Modal.getInstance(pptModal).hide();
+                    }, 2000);
+                }
+            };
+
+            xhr.onerror = function() {
+                progressText.textContent = 'Error saat download. Coba lagi.';
+            };
+
+            xhr.send();
+        });
+
+        // Reset saat modal ditutup manual
+        pptModal.addEventListener('hidden.bs.modal', function () {
+            // Jika user tutup manual, abort download jika masih berjalan
+            // (tidak wajib, tapi bagus)
+        });
+    </script>
+</body>
+</html>
