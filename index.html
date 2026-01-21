@@ -208,7 +208,7 @@
                     </button>
                 </div>
                 <div class="modal-body p-0 bg-black">
-                    <iframe id="pdfIframe" src="file.pdf" class="viewer-iframe" allowfullscreen allow="fullscreen"></iframe>
+                    <iframe id="pdfIframe" src="file_presentasi.pdf" class="viewer-iframe" allowfullscreen allow="fullscreen"></iframe>
                 </div>
             </div>
         </div>
@@ -291,7 +291,7 @@
             progressText.textContent = 'Memulai download... (0%)';
 
             const xhr = new XMLHttpRequest();
-            xhr.open('GET', 'file.ppt', true);
+            xhr.open('GET', 'file_presentasi.ppt', true);
             xhr.responseType = 'blob';
 
             xhr.onprogress = function(event) {
@@ -312,7 +312,7 @@
                     const a = document.createElement('a');
                     a.style.display = 'none';
                     a.href = url;
-                    a.download = 'file.ppt';
+                    a.download = 'file_presentasi.ppt';
                     document.body.appendChild(a);
                     a.click();
                     window.URL.revokeObjectURL(url);
@@ -346,3 +346,4 @@
 </body>
 
 </html>
+
